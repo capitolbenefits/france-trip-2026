@@ -311,6 +311,7 @@ ${recent?`\nRECENT QUESTIONS (for context only):\n${recent}\n`:''}
 QUESTION from a family member:
 ${q}`}
 
+const askElsewhere=()=>{msg.innerHTML='Questions are answered on the family site: <a href="https://capitolbenefits.github.io/france-trip-2026/#ask">open the Ask box there</a>.'};
 const ASK_URL='https://n8n.srv1824352.hstgr.cloud/webhook/france-trip-ask';
 const PUB=!window.claude;
 try{if(PUB){const saved=JSON.parse(localStorage.getItem('fr-qa')||'[]');if(Array.isArray(saved))local=saved.filter(x=>x&&typeof x.q==='string'&&typeof x.a==='string').slice(-30)}}catch(e){}
@@ -322,7 +323,7 @@ async function askPublic(q){const inTrip=d=>d>='2026-12-23'&&d<='2026-12-31';
  let j={};try{j=await r.json()}catch(e){}
  if(!r.ok&&!(j&&j.a))throw new Error('http '+r.status);return String((j&&j.a)||'')}
 document.getElementById('askForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const q=qEl.value.trim();if(!q){msg.textContent='Type a question first.';return}
- if(!PUB&&!sample){msg.textContent='Sign in to Claude to ask questions here.';return}
+ if(!PUB&&!sample){askElsewhere();return}
  busy=true;btn.disabled=true;msg.textContent='';const useWeb=!!(web.checked&&!document.getElementById('webWrap').hidden);
  justTs=Date.now();const p={q,who:'',ts:justTs,a:'Thinking...',web:useWeb};drawQA(p);
  try{if(PUB){const a=await askPublic(q);const rec={q,who:'',ts:p.ts,a:a||'Sorry, no answer came back. Try again.'};qEl.value='';local.push(rec);keepLocal();msg.textContent='Answered. Your questions are saved on this device.';busy=false;btn.disabled=false;drawQA();return}
@@ -366,7 +367,7 @@ render();
 openMeteo();
 liveStatus();if(!window.claude)setInterval(liveStatus,10*60*1000);
 (async()=>{try{sample=await window.claude?.use?.('sample')||null}catch(e){sample=null}
- if(!sample){msg.textContent='Sign in to Claude to ask questions here.';return}
+ if(!sample){if(!PUB)askElsewhere();return}
  askOK=true;render();
  try{const L=await sample.limits();if(L&&L.webSearch){webOK=true;document.getElementById('webWrap').hidden=false;render();tryAuto()}}catch(e){}})();
 (async()=>{try{db=await window.claude?.use?.('db')||null}catch(e){db=null}if(!db){fcLoaded=true;tryAuto();return}
