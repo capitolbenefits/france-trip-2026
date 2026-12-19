@@ -94,7 +94,7 @@ main{padding:24px 0 64px}
 <main class="wrap">
 <section class="ask" id="askSec" hidden>
  <h2>Ask about the trip</h2>
- <p class="lede" style="margin:0">Type any question. Answers come from Erin's itinerary and our notes, and they're saved below so the whole family can see them.</p>
+ <p class="lede" style="margin:0">Type any question. Answers come from Erin's itinerary and our notes.</p>
  <form id="askForm">
   <textarea id="askQ" aria-label="Your question" placeholder="Ask anything about the trip"></textarea>
   <div class="row">
@@ -268,7 +268,7 @@ function render(){tabs();hero();const c=cur();askSec.hidden=!(askOK&&(c==='overv
 window.addEventListener('hashchange',render);
 
 /* ---------- Questions ---------- */
-var askOK=false,justTs=0,QA=[],db=null,sample=null,busy=false,local=[],webOK=false,fcNote='',fcBusy=false,fcLoaded=false;
+var askOK=true,justTs=0,QA=[],db=null,sample=null,busy=false,local=[],webOK=false,fcNote='',fcBusy=false,fcLoaded=false;
 const qaList=document.getElementById('qaList'),qaMore=document.getElementById('qaMore'),msg=document.getElementById('askmsg'),btn=document.getElementById('askBtn'),qEl=document.getElementById('askQ'),web=document.getElementById('askWeb');
 const SUG=['What time do we need to be in the lobby each day?','Which dinners need cash?','Does the hotel in Nice have a gym?','What should I wear to SEEN on Christmas Eve?','How do I get to the pastry class?'];
 document.getElementById('chips').innerHTML=SUG.map(s=>`<button type="button">${esc(s)}</button>`).join('');
@@ -308,16 +308,27 @@ ${recent?`\nRECENT QUESTIONS (for context only):\n${recent}\n`:''}
 QUESTION from a family member:
 ${q}`}
 
+const ASK_URL='https://n8n.srv1824352.hstgr.cloud/webhook/france-trip-ask';
+const PUB=!window.claude;
+try{if(PUB){const saved=JSON.parse(localStorage.getItem('fr-qa')||'[]');if(Array.isArray(saved))local=saved.filter(x=>x&&typeof x.q==='string'&&typeof x.a==='string').slice(-30)}}catch(e){}
+const keepLocal=()=>{try{localStorage.setItem('fr-qa',JSON.stringify(local.slice(-30)))}catch(e){}};
+async function askPublic(q){const inTrip=d=>d>='2026-12-23'&&d<='2026-12-31';
+ const ctx={trip:T,confirm:C,forecast:{nice:(FC.nice||[]).filter(x=>inTrip(x.date)),aix:(FC.aix||[]).filter(x=>inTrip(x.date))},flightStatus:FS.flights};
+ const recent=[...local].sort((a,b)=>(a.ts||0)-(b.ts||0)).slice(-3).map(x=>({q:x.q,a:x.a}));
+ const r=await fetch(ASK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,today:new Date().toDateString(),ctx,recent})});
+ let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok&&!(j&&j.a))throw new Error('http '+r.status);return String((j&&j.a)||'')}
 document.getElementById('askForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const q=qEl.value.trim();if(!q){msg.textContent='Type a question first.';return}
- if(!sample){msg.textContent='Questions are not available in this view. Open the page on claude.ai while signed in.';return}
+ if(!PUB&&!sample){msg.textContent='Sign in to Claude to ask questions here.';return}
  busy=true;btn.disabled=true;msg.textContent='';const useWeb=!!(web.checked&&!document.getElementById('webWrap').hidden);
  justTs=Date.now();const p={q,who:'',ts:justTs,a:'Thinking...',web:useWeb};drawQA(p);
- try{const r=await sample(prompt(q,useWeb),{modelTier:'default',cache:false,...(useWeb?{webSearch:true}:{}),onText:({text})=>{p.a=text;const a=qaList.querySelector('.qa .a');if(a)a.textContent=text}});
+ try{if(PUB){const a=await askPublic(q);const rec={q,who:'',ts:p.ts,a:a||'Sorry, no answer came back. Try again.'};qEl.value='';local.push(rec);keepLocal();msg.textContent='Answered. Your questions are saved on this device.';busy=false;btn.disabled=false;drawQA();return}
+  const r=await sample(prompt(q,useWeb),{modelTier:'default',cache:false,...(useWeb?{webSearch:true}:{}),onText:({text})=>{p.a=text;const a=qaList.querySelector('.qa .a');if(a)a.textContent=text}});
   const rec={q,who:p.who,ts:p.ts,a:r.text||p.a,web:useWeb,sources:(r.sources||[]).filter(s=>/^https:\/\//.test(s.url||'')).slice(0,4).map(s=>({url:s.url,title:String(s.title||'').slice(0,140)}))};
   qEl.value='';
   if(db){const id='q'+rec.ts.toString(36)+Math.random().toString(36).slice(2,6);try{await db.doc('qa/'+id).set(rec);if(!QA.some(x=>x.id===id))QA.push({...rec,id});msg.textContent='Saved for everyone.'}catch(err){local.push(rec);msg.textContent='Answered, but not saved for others. Ask Josh for Contributor access.'}}
   else{local.push(rec);msg.textContent='Answered. (Saving for others is unavailable right now.)'}
- }catch(err){const c=err&&err.code;msg.textContent=c==='not_granted'?'Asking needs your permission. Try again and allow it.':c==='rate_limited'?'Too many questions at once. Wait a minute and try again.':'Something went wrong getting an answer. Try again.'}
+ }catch(err){const c=err&&err.code;msg.textContent=PUB?'Something went wrong getting an answer. Try again in a minute.':c==='not_granted'?'Asking needs your permission. Try again and allow it.':c==='rate_limited'?'Too many questions at once. Wait a minute and try again.':'Something went wrong getting an answer. Try again.'}
  busy=false;btn.disabled=false;drawQA()});
 
 /* ---------- Daily forecast refresh ---------- */
@@ -352,7 +363,7 @@ render();
 openMeteo();
 liveStatus();if(!window.claude)setInterval(liveStatus,10*60*1000);
 (async()=>{try{sample=await window.claude?.use?.('sample')||null}catch(e){sample=null}
- if(!sample)return;
+ if(!sample){msg.textContent='Sign in to Claude to ask questions here.';return}
  askOK=true;render();
  try{const L=await sample.limits();if(L&&L.webSearch){webOK=true;document.getElementById('webWrap').hidden=false;render();tryAuto()}}catch(e){}})();
 (async()=>{try{db=await window.claude?.use?.('db')||null}catch(e){db=null}if(!db){fcLoaded=true;tryAuto();return}
