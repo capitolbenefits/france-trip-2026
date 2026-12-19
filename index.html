@@ -112,7 +112,24 @@ main{padding:24px 0 64px}
 
 <style>
 .dayc{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 20px;padding:18px 0;border-top:1px solid var(--line)}
-.dayc h3{font-size:22px}.eatlink{font-weight:600;font-size:14px}.eatday{scroll-margin-top:12px}.dayc .dd{color:var(--mut);font-size:14px}
+.dayc h3{font-size:22px}.eatlink{font-weight:600;font-size:14px}.eatday{scroll-margin-top:12px}
+.lf{display:grid;gap:10px}
+.lf input,.lf select{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;color:inherit;width:100%}
+.lf .r{display:flex;flex-wrap:wrap;gap:10px}.lf .r>*{flex:1 1 140px;width:auto}
+.lfil{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px}
+.lfil button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px;color:inherit}
+.lfil button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.lfil select{font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;min-height:36px;color:inherit}
+.lsec{margin-top:18px}.lsec h3{font-size:20px;margin-bottom:2px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.li input[type=checkbox]{width:24px;height:24px;accent-color:var(--sea);flex:none;margin:1px 0 0}
+.li .tx{flex:1;min-width:0;overflow-wrap:anywhere}.li.done .tx b{text-decoration:line-through;color:var(--mut);font-weight:600}
+.li .m{font-size:13px;color:var(--mut)}.li .acts{display:flex;gap:8px;align-items:center;flex:none}
+.vote[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.dl{font-size:14px}.dl li{margin:2px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1f2a33;color:#fff;padding:10px 16px;border-radius:12px;z-index:60;display:flex;gap:14px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw}
+.toast button{background:none;border:0;color:#ffd27a;font-weight:700;cursor:pointer;font-size:15px;min-height:36px}
+.dayc .dd{color:var(--mut);font-size:14px}
 .it{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:2px 12px;padding:6px 0}
 .it .t{font-weight:700;color:var(--seat);white-space:nowrap}
 .it .n{font-size:14px;color:var(--mut)}
@@ -198,7 +215,7 @@ van:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 7h12l4 4h3v6h-2a2.
 whisk:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 18c4 0 7-2 9-5a5 5 0 1 0-7-7c-3 2-5 5-5 9zm0 0l-2 4 4-2z"/></svg>',
 fork:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v8a2 2 0 0 0 1.5 2V22h2V12A2 2 0 0 0 12 10V2h-1.5v6h-1V2h-1v6h-1V2zm9 0c-1.5 0-2.5 2-2.5 5v6H16v9h2V2z"/></svg>',
 hill:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20l6-9 4 5 3-4 7 8z"/><circle cx="17" cy="6" r="2"/></svg>'};
-const STRIP=[['plane','Wed 23','Fly out','2026-12-23'],['plane','Thu 24','Arrive Nice','2026-12-24'],['tree','Fri 25','Christmas, free','2026-12-25'],['hill','Sat 26','Monaco, Èze, Menton','2026-12-26'],['whisk','Sun 27','Pastry class','2026-12-27'],['van','Mon 28','Marseille to Aix','2026-12-28'],['hill','Tue 29','Grasse, St-Paul','2026-12-29'],['fork','Wed 30','Food walk','2026-12-30'],['plane','Thu 31','Fly home','2026-12-31']];
+const STRIP=[['plane','Wed 23','Fly out','2026-12-23'],['plane','Thu 24','Arrive Nice','2026-12-24'],['tree','Fri 25','Christmas','2026-12-25'],['hill','Sat 26','Monaco, Èze, Menton','2026-12-26'],['whisk','Sun 27','Pastry class','2026-12-27'],['van','Mon 28','Marseille to Aix','2026-12-28'],['hill','Tue 29','Grasse, St-Paul','2026-12-29'],['fork','Wed 30','Food walk','2026-12-30'],['plane','Thu 31','Fly home','2026-12-31']];
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 let FC=JSON.parse(document.getElementById('fcseed').textContent);
 const locFor=d=>d<='2026-12-27'||d==='2026-12-29'?'nice':'aix';
@@ -217,12 +234,14 @@ function hero(){const t=ymd();document.getElementById('strip').innerHTML=STRIP.m
  const n=Math.round((pd('2026-12-23')-today())/864e5),cd=document.getElementById('cd'),l=document.getElementById('cdl');
  if(n>0){cd.textContent=n;l.textContent=n===1?'day to go':'days to go'}else if(n>-9){cd.textContent='Day '+(1-n);l.textContent='of 9'}else{cd.textContent='Merci!';l.textContent='Hope it was wonderful'}}
 
-const TABS=[['overview','Overview'],['days','Day by day'],['eat','Shop and eat'],['flights','Flights'],['hotels','Hotels'],['packing','Packing and weather'],['tips','Good to know'],['confirm','To confirm'],['ask','All questions']];
+const TABS=[['overview','Overview'],['days','Day by day'],['eat','Shop and eat'],['list','Our list'],['flights','Flights'],['hotels','Hotels'],['packing','Packing and weather'],['tips','Good to know'],['confirm','To confirm'],['ask','All questions']];
 const cur=()=>{const k=location.hash.slice(1);return TABS.some(t=>t[0]===k)&&(k!=='ask'||askOK)?k:'overview'};
 function tabs(){document.getElementById('tabs').innerHTML=TABS.filter(t=>t[0]!=='ask'||askOK).map(([k,l])=>`<a href="#${k}" ${cur()===k?'aria-current="page"':''}>${l}</a>`).join('')}
 
+const dayYmd=d=>'2026-12-'+((d.date.match(/\d+$/)||[''])[0]).padStart(2,'0');
+function dayList(d){if(!LIST)return '';const k=dayYmd(d),its=LIST.filter(i=>i.day===k);if(!its.length)return '';return `<div class="it"><div class="t">Our list</div><div><ul class="tight dl">${its.map(i=>`<li>${i.done?'<s>':''}${esc(i.text)}${i.done?'</s>':''}<span style="color:var(--mut)"> · ${esc(KN[i.kind]||'Note')}${i.who?', '+esc(i.who):''}</span></li>`).join('')}</ul><a class="eatlink" href="#list">Open our list</a></div></div>`}
 const eatFor=d=>(T.eat&&T.eat.days||[]).find(e=>e.date===d.date);
-const dayCard=d=>`<div class="dayc"><div><h3>${esc(d.date)}</h3><div class="dd">${esc(d.where)}</div></div><div><div style="font-weight:700;font-size:18px;margin-bottom:4px">${esc(d.title)}</div>${d.items.map(([t,w,n])=>`<div class="it"><div class="t">${esc(t)}</div><div>${esc(w)}${/CASH/.test(n)?'<span class="tag r">Cash only</span>':''}${n?`<div class="n">${esc(n)}</div>`:''}</div></div>`).join('')}${eatFor(d)?`<div class="it"><div class="t"></div><div><a class="eatlink" href="#eat" data-jump="${esc(eatFor(d).d)}">Where to eat and shop today</a></div></div>`:''}</div></div>`;
+const dayCard=d=>`<div class="dayc"><div><h3>${esc(d.date)}</h3><div class="dd">${esc(d.where)}</div></div><div><div style="font-weight:700;font-size:18px;margin-bottom:4px">${esc(d.title)}</div>${d.items.map(([t,w,n])=>`<div class="it"><div class="t">${esc(t)}</div><div>${esc(w)}${/CASH/.test(n)?'<span class="tag r">Cash only</span>':''}${n?`<div class="n">${esc(n)}</div>`:''}</div></div>`).join('')}${dayList(d)}${eatFor(d)?`<div class="it"><div class="t"></div><div><a class="eatlink" href="#eat" data-jump="${esc(eatFor(d).d)}">Where to eat and shop today</a></div></div>`:''}</div></div>`;
 const flight=f=>`<div class="fl"><div class="stat-row">${badge(f)}</div><div><div class="sm">${esc(f.date)}</div><div class="big">${esc(f.no.split(' ')[0])}</div><div class="sm">${esc(f.no.includes('(')?f.no.slice(f.no.indexOf('(')):'')}</div></div><div><div class="sm">Departs ${esc(f.from)}</div><div class="big">${esc(f.dep)}</div></div><div><div class="sm">Arrives ${esc(f.to)}</div><div class="big">${esc(f.arr)}</div></div>${f.conf?`<div><div class="sm">Confirmation</div><div class="big">${esc(f.conf)}</div><div class="sm">${esc(f.dur)}</div></div>`:`<div><div class="sm">Flight time</div><div class="big">${esc(f.dur)}</div></div>`}<div style="grid-column:1/-1;font-size:14px">${esc(f.seats)}${f.note?` · <span style="color:var(--mut)">${esc(f.note)}</span>`:''}</div></div>`;
 
 function map(){const P=[['Marseille',106,253,112,282,'start'],['Aix-en-Provence',137,156,150,146,'start'],['Grasse',714,101,714,126,'middle'],['St-Paul-de-Vence',792,84,778,64,'end'],['Nice',847,88,850,116,'middle'],['Èze',886,72,880,48,'end'],['Monaco',908,72,918,98,'start'],['Menton',941,55,960,34,'end']];
@@ -267,6 +286,13 @@ eat(){const E=T.eat,li=a=>a.map(([n,w])=>`<li><b>${esc(n)}</b>${w?` <span style=
 <div class="card" style="margin-bottom:16px"><h3 style="margin-bottom:8px">Before you head out</h3><ul class="tight">${E.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
 ${E.days.map(e=>`<div class="card eatday" id="eat-${esc(e.d)}" style="margin-bottom:16px"><div class="sm">${esc(e.date)} · ${esc(e.where)}</div><h3 style="font-size:22px;margin:2px 0 12px">${esc(e.meal)}</h3><div class="grid2"><div><div style="font-weight:700;margin-bottom:4px">Where to eat</div><ul class="tight">${li(e.eat)}</ul></div>${e.shop.length?`<div><div style="font-weight:700;margin-bottom:4px">Shopping</div><ul class="tight">${li(e.shop)}</ul></div>`:''}</div></div>`).join('')}
 <p class="foot">Suggestions only, gathered from tourism office and restaurant listings in December 2026. Holiday hours change, so check before you go.</p>`},
+list(){if(!PUB)return `<h2>Our list</h2><p class="lede">The shared list of notes, to-dos and things we want to do lives on the family site, so everyone sees the same list.</p><p><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="https://capitolbenefits.github.io/france-trip-2026/#list">Open our list on the family site</a></p>`;
+let me='';try{me=localStorage.getItem('fr-who')||''}catch(e){}
+return `<h2>Our list</h2><p class="lede">One shared list for all ten of us. Add notes, to-dos, packing reminders and things you want to do. Everyone sees the same list, and it updates on its own.</p>
+<form class="card lf" id="listForm"><div class="r"><select id="lKind" aria-label="Type">${Object.entries(KN).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select><select id="lDay" aria-label="Day"><option value="">Any day</option>${LDAYS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select><select id="lWho" aria-label="Added by"><option value="">Who's adding?</option>${LWHO.map(n=>`<option ${n===me?'selected':''}>${n}</option>`).join('')}</select></div>
+<div class="r"><input id="lText" maxlength="300" autocomplete="off" placeholder="e.g. Book the Galimard perfume workshop" aria-label="What to add" style="flex:4 1 220px"><button class="btn" id="lAdd" style="flex:0 0 auto">Add</button></div><div id="lMsg" class="foot" style="margin:0"></div></form>
+<div class="lfil" id="lFil">${[['all','All']].concat(Object.entries(KN)).map(([k,l])=>`<button type="button" data-lk="${k}" aria-pressed="${LF.kind===k}">${l}</button>`).join('')}<select id="lFWho" aria-label="Show items from"><option value="">Everyone</option>${LWHO.map(n=>`<option ${n===LF.who?'selected':''}>${n}</option>`).join('')}</select></div>
+<div id="lItems">${itemsHtml()}</div><p class="foot">Anyone with this page's link can add to or change the list. Removed something by mistake? Tap Undo right after.</p>`},
 confirm(){return `<h2>Still to confirm</h2><p class="lede">Things that look off in the itinerary or aren't booked yet. Red dots matter most.</p><ul class="chk">${C.map(c=>`<li class="${c.hi?'hi':''}"><div><b>${esc(c.t)}</b> ${esc(c.d)}<div class="who">Who: ${esc(c.who)}</div></div></li>`).join('')}</ul>`},
 ask(){return ''}};
 
@@ -323,7 +349,7 @@ const PUB=!window.claude;
 try{if(PUB){const saved=JSON.parse(localStorage.getItem('fr-qa')||'[]');if(Array.isArray(saved))local=saved.filter(x=>x&&typeof x.q==='string'&&typeof x.a==='string').slice(-30)}}catch(e){}
 const keepLocal=()=>{try{localStorage.setItem('fr-qa',JSON.stringify(local.slice(-30)))}catch(e){}};
 async function askPublic(q){const inTrip=d=>d>='2026-12-23'&&d<='2026-12-31';
- const ctx={trip:T,confirm:C,forecast:{nice:(FC.nice||[]).filter(x=>inTrip(x.date)),aix:(FC.aix||[]).filter(x=>inTrip(x.date))},flightStatus:FS.flights};
+ const ctx={trip:T,sharedList:(LIST||[]).map(i=>({type:KN[i.kind]||'Note',text:i.text,day:i.day,addedBy:i.who,done:i.done,plusOnes:i.votes})),confirm:C,forecast:{nice:(FC.nice||[]).filter(x=>inTrip(x.date)),aix:(FC.aix||[]).filter(x=>inTrip(x.date))},flightStatus:FS.flights};
  const recent=[...local].sort((a,b)=>(a.ts||0)-(b.ts||0)).slice(-3).map(x=>({q:x.q,a:x.a}));
  const r=await fetch(ASK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,today:new Date().toDateString(),ctx,recent})});
  let j={};try{j=await r.json()}catch(e){}
@@ -369,7 +395,44 @@ const tryAuto=()=>{if(fcLoaded&&sample&&webOK)refreshFC(false)};
 document.getElementById('view').addEventListener('click',e=>{if(e.target.closest('#fcRef'))refreshFC(true)});
 
 async function liveStatus(){if(window.claude)return;try{const r=await fetch('https://raw.githubusercontent.com/capitolbenefits/france-trip-2026/main/status.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.flights&&typeof j.flights==='object'){FS=j;render()}}catch(e){}}
+
+/* ---------- Shared list ---------- */
+const LIST_URL='https://n8n.srv1824352.hstgr.cloud/webhook/france-trip-list';
+const KN={todo:'To do',want:'Want to do',note:'Note',pack:'Packing'};
+const LWHO=['Josh','Marisa','Bennett','Elexa','Judy','Orrin','Stefanie','Jeffrey','Marley','Cooper'];
+const LDAYS=STRIP.map(s=>[s[3],s[1].replace(/^(\w+) /,'$1 Dec ')]);
+const dlabel=k=>(LDAYS.find(x=>x[0]===k)||['',''])[1];
+let LIST=null,LF={kind:'all',who:''},listErr='',toastT=0;
+const voted=()=>{try{return JSON.parse(localStorage.getItem('fr-voted')||'[]')}catch(e){return []}};
+function itemsHtml(){if(listErr&&!LIST)return `<p class="foot">${esc(listErr)}</p>`;if(!LIST)return '<p class="foot">Loading the list...</p>';
+ const V2=voted(),its=LIST.filter(i=>(LF.kind==='all'||i.kind===LF.kind)&&(!LF.who||i.who===LF.who));
+ if(!its.length)return `<p class="foot" style="margin-top:14px">${LIST.length?'Nothing matches this filter.':'Nothing here yet. Add the first item above.'}</p>`;
+ const order=['want','todo','pack','note'],T2={want:'Want to do',todo:'To do',pack:'Packing',note:'Notes'};
+ return order.map(k=>{let g=its.filter(i=>i.kind===k);if(!g.length)return '';
+  g=k==='want'?g.sort((a,b)=>b.votes-a.votes||a.id-b.id):g.sort((a,b)=>(a.done-b.done)||a.id-b.id);
+  return `<div class="lsec"><h3>${T2[k]} <span class="foot" style="font-size:14px">${g.filter(i=>!i.done).length} open</span></h3>${g.map(i=>{const chk=k==='todo'||k==='pack',on=V2.includes(i.id);
+   return `<div class="li${i.done?' done':''}">${chk?`<input type="checkbox" data-done="${i.id}" ${i.done?'checked':''} aria-label="Done: ${esc(i.text)}">`:''}<div class="tx"><b>${esc(i.text)}</b><div class="m">${[i.who?'Added by '+esc(i.who):'',i.day?esc(dlabel(i.day)):''].filter(Boolean).join(' · ')}</div></div><div class="acts">${k==='want'?`<button type="button" class="mini vote" data-vote="${i.id}" aria-pressed="${on}" title="I want to do this too">+1${i.votes?' · '+i.votes:''}</button>`:''}<button type="button" class="x" data-del="${i.id}">Remove</button></div></div>`}).join('')}</div>`}).join('')}
+async function listPost(body){const r=await fetch(LIST_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok||!Array.isArray(j.items))throw new Error(j.error||'The list could not be reached. Try again in a minute.');LIST=j.items;listErr='';drawList();return j}
+function drawList(){const c=cur();if(c==='list'){const el=document.getElementById('lItems');if(el)el.innerHTML=itemsHtml()}else if(c==='days')render()}
+async function loadList(){if(!PUB)return;if(document.hidden&&LIST)return;try{await listPost({op:'list'})}catch(e){listErr=e.message;drawList()}}
+function toast(text,undo){let t=document.getElementById('toast');if(t)t.remove();t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');t.innerHTML=`<span>${esc(text)}</span>${undo?'<button type="button">Undo</button>':''}`;document.body.appendChild(t);
+ if(undo)t.querySelector('button').onclick=()=>{t.remove();undo()};clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),undo?9000:3500)}
+const upd=i=>listPost({op:'update',id:i.id,done:!!i.done,votes:i.votes||0,deleted:false}).catch(e=>toast(e.message));
+document.getElementById('view').addEventListener('submit',async e=>{if(e.target.id!=='listForm')return;e.preventDefault();
+ const t=document.getElementById('lText'),b=document.getElementById('lAdd'),m=document.getElementById('lMsg'),who=document.getElementById('lWho').value;if(!t.value.trim()){t.focus();return}
+ try{localStorage.setItem('fr-who',who)}catch(err){}b.disabled=true;m.textContent='Adding...';
+ try{const kind=document.getElementById('lKind').value;await listPost({op:'add',kind,text:t.value,day:document.getElementById('lDay').value,who});t.value='';m.textContent='Added.';if(LF.kind!=='all'&&LF.kind!==kind){LF.kind='all';render()}}catch(err){m.textContent=err.message}finally{b.disabled=false}});
+document.getElementById('view').addEventListener('change',e=>{const d=e.target.dataset&&e.target.dataset.done;if(d){const i=(LIST||[]).find(x=>x.id==d);if(i){i.done=e.target.checked;drawList();upd(i)}}
+ if(e.target.id==='lFWho'){LF.who=e.target.value;drawList()}});
+document.getElementById('view').addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('[data-lk],[data-vote],[data-del]');if(!k)return;
+ if(k.dataset.lk){LF.kind=k.dataset.lk;document.querySelectorAll('#lFil [data-lk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lk===LF.kind));drawList();return}
+ const id=+(k.dataset.vote||k.dataset.del),i=(LIST||[]).find(x=>x.id===id);if(!i)return;
+ if(k.dataset.vote){let v=voted();if(v.includes(id)){v=v.filter(x=>x!==id);i.votes=Math.max(0,i.votes-1)}else{v.push(id);i.votes++}try{localStorage.setItem('fr-voted',JSON.stringify(v))}catch(err){}drawList();upd(i);return}
+ const keep={...i};LIST=LIST.filter(x=>x.id!==id);drawList();
+ listPost({op:'update',id,done:!!i.done,votes:i.votes||0,deleted:true}).then(()=>toast('Removed "'+keep.text.slice(0,40)+'"',()=>{LIST=(LIST||[]).concat([keep]);drawList();upd(keep)})).catch(err=>{LIST=LIST.concat([keep]);drawList();toast(err.message)})});
 render();
+loadList();if(PUB)setInterval(loadList,30000);
 openMeteo();
 liveStatus();if(!window.claude)setInterval(liveStatus,10*60*1000);
 (async()=>{try{sample=await window.claude?.use?.('sample')||null}catch(e){sample=null}
