@@ -1,8 +1,8 @@
 """Checks flight status for the France trip and writes status.json.
 
-Runs every hour from GitHub Actions. Each flight is looked up once a day
-(at the 8 AM Eastern run) until 6 hours before departure, then every hour
-until it lands. Needs the repository secret AERODATABOX_KEY (a RapidAPI key
+Runs every hour from GitHub Actions. Nothing is looked up until the day
+before a flight. That day it is checked once (at the 8 AM Eastern run), then
+every hour from 12 hours before departure until it lands. Needs the repository secret AERODATABOX_KEY (a RapidAPI key
 for the AeroDataBox API). Without it the script changes nothing.
 """
 import json, os, re, sys, urllib.request
@@ -19,7 +19,8 @@ FLIGHTS = [
     ("DL8504", "MRS", "2026-12-31", "2026-12-31T08:40", "2026-12-31T10:15"),
     ("DL8710", "CDG", "2026-12-31", "2026-12-31T12:40", "2026-12-31T21:30"),
 ]
-HOURLY_BEFORE = timedelta(hours=6)
+HOURLY_BEFORE = timedelta(hours=12)
+DAILY_FROM = timedelta(hours=40)  # covers the 8 AM Eastern run the day before
 DAILY_HOUR_UTC = 13  # 8 AM Eastern
 PATH = os.path.join(os.path.dirname(__file__), "..", "status.json")
 
@@ -118,7 +119,7 @@ def main():
         if now > arr + timedelta(hours=2) and prev.get("k") in ("done", "bad"):
             continue
         hourly = dep - HOURLY_BEFORE <= now <= arr + timedelta(hours=2)
-        daily = now < dep - HOURLY_BEFORE and now.hour == DAILY_HOUR_UTC
+        daily = dep - DAILY_FROM <= now < dep - HOURLY_BEFORE and now.hour == DAILY_HOUR_UTC
         if not (force or hourly or daily):
             continue
         try:
