@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>France Family Adventure</title>
+<meta name="claude:search" content="A shared family trip guide for a winter week on the French Riviera and in Provence: a day-by-day plan, flights for two departure cities, hotels, dinners, packing and weather, practical tips, a daily-refreshed weather forecast for each trip day, and a list of things still to confirm. Anyone in the family can type a question and get an answer based on the itinerary, and past questions are saved for everyone. Looks like a travel folio with a Mediterranean blue header and a nine-day timeline strip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: a travel folio for ten people, sea blue and Provence ochre, one tab per document */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#12161b);--card:light-dark(#fff,#1b2128);--ink:light-dark(#18202a,#e9ecef);--mut:light-dark(#5a6470,#a2abb5);--line:light-dark(#e3e0d8,#2d3540);--sea:#0b4a6f;--seat:light-dark(#0b4a6f,#8cc4e8);--ochre:light-dark(#b9821c,#e8b04b);--terra:light-dark(#b4441f,#ef8a64);--sand:light-dark(#f4ead6,#2a2519);--warn:light-dark(#fdf0e0,#3a2a14);--warnk:light-dark(#8a4b00,#f2b866);--bad:light-dark(#fbe8e4,#3b1d17);--ok:light-dark(#e5f2ea,#173024);--okk:light-dark(#1d6b3a,#7fd4a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--seat)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.hero{background:var(--sea);color:#fff;padding:18px 0 0}
+.hero .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.hero h1{font-size:clamp(30px,4.4vw,48px)}
+.hero .sub{color:#cfe2ef;margin-top:6px;font-size:15px;max-width:70ch}
+.count{text-align:right}.count b{font:400 clamp(30px,3.4vw,40px)/1 Marcellus,serif;display:block;color:#f3c86a}.count span{color:#cfe2ef;font-size:13px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);margin-top:18px;overflow-x:auto;scroll-snap-type:x mandatory;position:relative;padding-bottom:12px}
+.day{scroll-snap-align:start;padding:0 10px 4px 0;position:relative}
+.day::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:repeating-linear-gradient(90deg,#e8b04b 0 8px,transparent 8px 14px)}
+.dot{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--sea);display:grid;place-items:center;position:relative;box-shadow:0 0 0 4px var(--sea)}
+.dot svg{width:17px;height:17px}
+.day.now .dot{background:#f3c86a}
+.day .d{font:400 15px/1.2 Marcellus,serif;margin-top:8px}.day .w{font-size:13px;color:#cfe2ef;line-height:1.3;margin-top:2px}
+.wave{height:12px;background:var(--bg);clip-path:polygon(0 60%,6% 40%,12% 55%,18% 38%,25% 56%,32% 40%,40% 58%,48% 42%,56% 57%,64% 40%,72% 56%,80% 38%,88% 55%,94% 42%,100% 58%,100% 100%,0 100%)}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div class="top">
+   <div><h1>France Family Adventure</h1>
+   <div class="sub">Nice and the Riviera, then Aix-en-Provence · December 23 to 31, 2026 · ten of us, flying in from Minneapolis and Washington Dulles</div></div>
+   <div class="count"><b id="cd">&nbsp;</b><span id="cdl">days to go</span></div>
+  </div>
+  <div class="strip" id="strip" aria-label="Trip timeline"></div>
+ </div>
+ <div class="wave"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:6px}
+.tabs a{flex:none;padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--mut);font-weight:600;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current]{background:var(--card);color:var(--seat);box-shadow:inset 0 -3px 0 var(--ochre)}
+@media(max-width:900px){.bar{position:static}}
+</style>
+<nav class="bar"><div class="wrap tabs" id="tabs"></div></nav>
+
+<style>
+main{padding:24px 0 64px}
+.panel h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:6px}.lede{color:var(--mut);margin:0 0 18px;max-width:72ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.ask{background:var(--sand);border-radius:16px;padding:20px;margin-bottom:24px}
+.ask h2{font-size:clamp(24px,3vw,32px);margin-bottom:4px}
+.ask form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:12px}
+.ask textarea{grid-column:1/-1;min-height:84px;resize:vertical}
+.ask input,.ask textarea{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.ask .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;grid-column:1/-1}
+.ask .row label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}
+.ask .row input[type=checkbox]{width:22px;height:22px;accent-color:var(--sea)}
+.ask .row input[type=text]{max-width:220px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--sea);background:var(--sea);color:#fff;cursor:pointer;font-weight:700;white-space:nowrap}
+.btn[disabled]{opacity:.55;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.qa{border-top:1px solid var(--line);padding:14px 0}
+.qa .q{font-weight:700}.qa .meta{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.qa .a{white-space:pre-wrap}
+.qa .src{font-size:13px;margin-top:6px}
+.x{border:0;background:none;color:var(--mut);cursor:pointer;font-size:13px;text-decoration:underline;padding:0}
+#askmsg{font-size:14px;color:var(--mut);grid-column:1/-1;min-height:1em}
+#askmsg:empty{display:none}
+.ask.compact{padding:14px 16px;margin-bottom:18px}.ask.compact h2{font-size:22px}.ask.compact .lede,.ask.compact .chips,.ask.compact .sp{display:none}
+.ask.compact form{margin-top:8px}.ask.compact textarea{grid-column:1;min-height:46px;height:46px}.ask.compact #askBtn{grid-column:2;grid-row:1;align-self:start}.ask.compact .row label{min-height:32px;font-size:14px}
+</style>
+<main class="wrap">
+<section class="ask" id="askSec" hidden>
+ <h2>Ask about the trip</h2>
+ <p class="lede" style="margin:0">Type any question. Answers come from Erin's itinerary and our notes, and they're saved below so the whole family can see them.</p>
+ <form id="askForm">
+  <textarea id="askQ" aria-label="Your question" placeholder="Ask anything about the trip"></textarea>
+  <div class="row">
+   <label id="webWrap" hidden><input type="checkbox" id="askWeb"> Also search the web (weather, opening hours)</label>
+  </div>
+  <div id="askmsg" aria-live="polite"></div>
+  <div class="sp"></div><button class="btn" id="askBtn" type="submit">Ask</button>
+ </form>
+ <div class="chips" id="chips"></div>
+ <div id="qaList" style="margin-top:14px"></div>
+ <p id="qaMore" style="margin:6px 0 0"></p>
+</section>
+<div id="view"></div>
+</main>
+
+<style>
+.dayc{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 20px;padding:18px 0;border-top:1px solid var(--line)}
+.dayc h3{font-size:22px}.dayc .dd{color:var(--mut);font-size:14px}
+.it{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:2px 12px;padding:6px 0}
+.it .t{font-weight:700;color:var(--seat);white-space:nowrap}
+.it .n{font-size:14px;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--sand);color:var(--ochre);margin-left:6px;vertical-align:1px}
+.tag.r{background:var(--bad);color:var(--terra)}
+@media(max-width:640px){.dayc{grid-template-columns:minmax(0,1fr)}}
+.alert{border-left:5px solid var(--terra);background:var(--bad);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.alert.w{border-color:var(--ochre);background:var(--warn)}
+.alert b{color:var(--terra)}.alert.w b{color:var(--warnk)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:18px}
+.stat b{font:400 30px/1 Marcellus,serif;color:var(--seat);display:block;margin-bottom:4px}.stat span{font-size:14px;color:var(--mut)}
+dl.kv{display:grid;grid-template-columns:minmax(0,9em) 1fr;gap:6px 14px;margin:0}dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:480px){dl.kv{grid-template-columns:minmax(0,1fr);gap:0}dl.kv dt{font-size:13px;margin-top:10px}dl.kv dt:first-child{margin-top:0}}
+@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.card.stat{padding:12px}.stat b{font-size:24px}.stat span{font-size:13px;line-height:1.35;display:block}.card{padding:14px}.panel h2{font-size:28px}.hero .count{text-align:left;display:flex;gap:8px;align-items:baseline}.hero .count b{display:inline}.strip{margin-top:12px}.it{grid-template-columns:4.8em minmax(0,1fr)}}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.fl .big{font:400 22px/1.1 Marcellus,serif;color:var(--seat)}.fl .sm{font-size:13px;color:var(--mut)}
+.chk{list-style:none;padding:0;margin:0}.chk li{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.chk li::before{content:"";width:14px;height:14px;border-radius:50%;margin-top:5px;background:var(--ochre)}
+.chk li.hi::before{background:var(--terra)}
+.chk .who{font-size:13px;color:var(--mut)}
+.map svg{display:block;width:100%;min-width:640px;height:auto}
+.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.bars .r{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bars .t{position:relative;height:22px;background:var(--line);border-radius:6px}
+.bars .f{position:absolute;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--seat),var(--ochre))}
+.bars .l{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 2px #0008}
+ul.tight{margin:6px 0 0;padding-left:20px}ul.tight li{margin:3px 0}
+.fcg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.fcd{scroll-snap-align:start;background:var(--sand);border-radius:12px;padding:12px}
+.fcd .big{font:400 30px/1 Marcellus,serif;color:var(--seat);margin-top:6px}.fcd .sm{font-size:13px;color:var(--mut)}.fcd .c{font-weight:600;margin-top:4px}
+.fcd.no{background:transparent;border:1px dashed var(--line)}
+.fcd .rain{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.fcd .rain i{display:block;height:100%;background:var(--seat)}
+.mini{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;min-height:36px;cursor:pointer;font-size:14px;color:var(--seat);font-weight:600}
+.day .tmp{font-size:13px;color:#f3c86a;font-weight:700;margin-top:2px}
+.foot{font-size:13px;color:var(--mut);margin-top:12px}
+</style>
+
+<script type="application/json" id="trip">
+{"travelers": {"MSP": ["Judy Kessel", "Orrin Kessel", "Stefanie Zoss", "Jeffrey Zoss", "Marley Zoss", "Cooper Zoss"], "IAD": ["Joshua Lavine", "Marisa Lavine", "Bennett Lavine", "Elexa Lavine"]}, "agent": {"name": "Erin Laboy, Carrousel Travel", "phone": "612-798-1415", "email": "elaboy@carrouseltravel.com"}, "driver": {"name": "J and J Services (all private vans, English-speaking drivers, booking under KESSEL)", "phone": "+33 6 09 08 12 42"}, "flights": [{"grp": "MSP", "date": "Wed Dec 23", "no": "DL152 (operated by Air France)", "from": "Minneapolis (MSP)", "dep": "3:35 PM", "to": "Paris Charles de Gaulle (CDG)", "arr": "7:10 AM Dec 24", "dur": "8 hr 35 min", "seats": "Judy 3A, Orrin 4A, First", "note": "Zoss family on the same flights, booked separately"}, {"grp": "MSP", "date": "Thu Dec 24", "no": "AF7302", "from": "Paris CDG", "dep": "8:35 AM", "to": "Nice (NCE)", "arr": "10:10 AM", "dur": "1 hr 35 min", "seats": "Judy 3A, Orrin 3F, Europe Business", "note": "First entry into Europe happens at CDG passport control"}, {"grp": "IAD", "date": "Wed Dec 23", "no": "DL9447", "from": "Washington Dulles (IAD)", "dep": "6:20 PM", "to": "Amsterdam (AMS)", "arr": "7:40 AM Dec 24", "dur": "7 hr 20 min", "seats": "Josh 5K, Marisa 6K, Bennett 7K, Elexa 8K, Business", "note": ""}, {"grp": "IAD", "date": "Thu Dec 24", "no": "DL9245", "from": "Amsterdam (AMS)", "dep": "9:35 AM", "to": "Nice (NCE) Terminal 2", "arr": "11:35 AM", "dur": "2 hr", "seats": "Josh 2A, Marisa 2C, Bennett 2D, Elexa 2F, Business", "note": "First entry into Europe happens at Amsterdam passport control"}, {"grp": "MSP", "date": "Thu Dec 31", "no": "AF7347", "from": "Marseille (MRS)", "dep": "7:30 AM", "to": "Paris CDG", "arr": "9:00 AM", "dur": "1 hr 30 min", "seats": "Judy 3C, Orrin 3D, Europe Business", "note": "4:00 AM van from Le Pigonnet"}, {"grp": "MSP", "date": "Thu Dec 31", "no": "DL153 (operated by Air France)", "from": "Paris CDG", "dep": "10:30 AM", "to": "Minneapolis (MSP)", "arr": "1:10 PM", "dur": "9 hr 40 min", "seats": "Judy 6A, Orrin 7A, First", "note": ""}, {"grp": "IAD", "date": "Thu Dec 31", "no": "DL8504", "from": "Marseille (MRS) Terminal 1", "dep": "9:40 AM", "to": "Paris CDG Terminal 2", "arr": "11:15 AM", "dur": "1 hr 35 min", "seats": "Josh 5D, Marisa 5E, Bennett 5C, Elexa 5F, Europe Economy", "note": "6:15 AM van from Le Pigonnet"}, {"grp": "IAD", "date": "Thu Dec 31", "no": "DL8710", "from": "Paris CDG Terminal 2", "dep": "1:40 PM", "to": "Washington Dulles (IAD)", "arr": "4:30 PM", "dur": "8 hr 50 min", "seats": "Josh 23A, Marisa 23B, Bennett 25K, Elexa 25L, Premium Economy", "note": ""}], "hotels": [{"name": "Anantara Plaza Nice", "dates": "Dec 24 to Dec 28 (4 nights)", "in": "Dec 24, 3:00 PM", "out": "Dec 28, 11:00 AM", "addr": "12 Avenue de Verdun, 06000 Nice", "phone": "+33 4 93 16 75 75", "perks": "Full breakfast daily at SEEN for up to two guests per room, $100 hotel credit per room per stay, welcome amenity", "rooms": [["Judy and Orrin Kessel", "Junior Suite, sea and garden view, balcony, king"], ["Stefanie and Jeff Zoss", "Suite, king, living room, balcony"], ["Marisa and Joshua Lavine", "Suite, king, living room, balcony"], ["Marley and Cooper Zoss", "Grand Premium, sea view, balcony, two twins"], ["Elexa and Bennett Lavine", "Grand Premium, sea view, balcony, two twins"]], "well": "24-hour fitness center (Technogym equipment), free for guests with water and towels. Anantara Spa with sauna, hammam and a relaxation area, open about 10 AM to 7 PM, spa phone +33 4 93 16 75 71. Yoga, Pilates and personal training can be arranged. No hotel pool is listed on the hotel's own site, and its partner beach club (Ruhl Plage) only runs May to September."}, {"name": "Le Pigonnet, Aix-en-Provence", "dates": "Dec 28 to Dec 31 (3 nights)", "in": "Dec 28, 3:00 PM", "out": "Dec 31, 12:00 PM", "addr": "5 avenue du Pigonnet, 13090 Aix-en-Provence", "phone": "+33 4 42 59 02 90", "perks": "Buffet breakfast at La Table du Pigonnet, 7:00 to 10:30 AM, included", "rooms": [["All five rooms", "5 Deluxe Rooms: 3 with king beds, 2 with two twins"]], "well": "Folie Verte spa with sauna, hammam and a small fitness room, listed as open 9 AM to 8 PM. The garden pool is seasonal, so expect it to be closed in late December. About a 10 to 15 minute walk to Cours Mirabeau and the tourist office.", "tax": "City tax of 4.32 euros per adult per night is added. The hotel will send a payment link before the stay."}], "days": [{"date": "Wed Dec 23", "title": "Fly out", "where": "Minneapolis and Dulles", "items": [["3:35 PM", "Minneapolis group departs on DL152 to Paris", ""], ["6:20 PM", "Lavines depart Dulles on DL9447 to Amsterdam", "Business, seats 5K to 8K"]]}, {"date": "Thu Dec 24", "title": "Arrive in Nice · Christmas Eve", "where": "Nice", "items": [["10:10 AM", "Minneapolis group lands in Nice (AF7302). Van 1 meets you after baggage claim with a KESSEL sign", ""], ["11:35 AM", "Lavines land in Nice Terminal 2 (DL9245). Van 2 meets you after baggage claim", ""], ["3:00 PM", "Official check-in at Anantara Plaza Nice", "Ask for early check-in, or leave bags and have breakfast or lunch"], ["7:00 PM", "Dinner at SEEN, the hotel's rooftop restaurant, party of 10", "Be on time. The table must be free by 10:00 PM. +33 4 93 16 11 75"]]}, {"date": "Fri Dec 25", "title": "Christmas Day, free", "where": "Nice", "items": [["All day", "Nothing scheduled. Rest after the flight, walk the Promenade des Anglais, Old Nice, Castle Hill views", "Many shops and restaurants close on Christmas Day. Lunch and dinner are not booked yet"]]}, {"date": "Sat Dec 26", "title": "Monaco, Èze and Menton", "where": "The Riviera", "items": [["10:00 AM", "Private tour from the hotel lobby, two vans, until about 6:00 PM", "Monte-Carlo and Casino Square, the Prince's Palace area, the Formula 1 circuit, hilltop Èze and its Exotic Garden, and Menton. Lunch and entrance fees are not included, so bring a card and some euros. Comfortable shoes for Èze's steep lanes"], ["7:30 PM", "Dinner at L'Antica, 13 Avenue Auber, Nice", "Party of 10. +33 7 75 75 93 60"]]}, {"date": "Sun Dec 27", "title": "Choux pastry class", "where": "Nice", "items": [["9:55 AM", "Private choux pastry class with Chef Friso, 12 rue Saint Joseph, Nice", "Until 12:30 PM. Make choux and pastry cream, take home a recipe booklet and a box of your pastries. Taxi each way is on us (not included). Chef: +33 6 49 51 20 97"], ["6:00 PM", "Dinner at Nova Brasserie, 1 Place Magenta, Nice", "Party of 10. +33 4 93 87 75 41"]]}, {"date": "Mon Dec 28", "title": "To Aix-en-Provence, by way of Marseille", "where": "Marseille and Aix", "items": [["10:00 AM", "Vans leave Anantara (checkout is 11:00 AM). About 2 hours to Marseille", "Pack the night before"], ["Midday", "About 4 hours in Marseille: Notre-Dame de la Garde views and the Old Port", "Lunch on your own. Keep passports and valuables with you, not in the van"], ["Afternoon", "About 40 minutes on to Le Pigonnet. Check-in from 3:00 PM", ""], ["7:00 PM", "Dinner at Tandem, 38 rue Lieutaud, Aix", "Party of 10. +33 7 59 64 77 33"]]}, {"date": "Tue Dec 29", "title": "Grasse and Saint-Paul-de-Vence", "where": "Back toward the Riviera", "items": [["8:30 AM", "Private tour from Le Pigonnet lobby, two vans, about 9 hours", "Grasse, the perfume capital, with historic perfume houses like Fragonard, then the walled hilltop village of Saint-Paul-de-Vence. Expect about 1.5 to 2 hours of driving each way. Lunch and entrance fees not included"], ["7:00 PM", "Dinner at Maison des Fondues, 11 rue de la Verrerie, Aix", "CASH ONLY, euros. No credit cards. 04 42 63 07 78"]]}, {"date": "Wed Dec 30", "title": "Provence food walk", "where": "Aix-en-Provence", "items": [["10:00 AM", "Walking food tour with two private guides, until 2:00 PM", "Meet at the Office du Tourisme, 300 avenue Giuseppe Verdi (about 10 to 15 minutes' walk from the hotel). Provençal market and Christmas market tastings, olive oil, truffles and calissons. +33 9 72 30 10 31"], ["7:00 PM", "Dinner at Les Fils à Maman, 42 rue de la Verrerie, Aix", "Party of 10. +33 9 81 21 20 97"], ["Evening", "Pack everything and settle hotel bills tonight", ""]]}, {"date": "Thu Dec 31", "title": "Fly home · New Year's Eve", "where": "Marseille airport", "items": [["4:00 AM", "Minneapolis group van to Marseille airport for AF7347 at 7:30 AM", ""], ["6:15 AM", "Lavine van to Marseille airport for DL8504 at 9:40 AM", "Hotel breakfast starts at 7:00, so ask for something to go"], ["1:10 PM", "Minneapolis group lands at MSP", ""], ["4:30 PM", "Lavines land at Dulles", ""]]}], "dinners": "Dec 24 SEEN (hotel) 7:00 PM; Dec 26 L'Antica 7:30 PM; Dec 27 Nova 6:00 PM; Dec 28 Tandem 7:00 PM; Dec 29 Maison des Fondues 7:00 PM cash only; Dec 30 Les Fils à Maman 7:00 PM. Dec 25 not booked.", "emergency": "112 for any emergency in Europe. Ambulance 15, fire 18, police 17. US Embassy Paris: 01 43 12 22 22 from France, +33 1 43 12 22 22 from the US. Delta 1-800-221-1212. Air France 1-800-237-2747.", "tipping": "Service is included in French restaurant bills. Round up or leave 1 to 2 euros for casual meals, 5 to 10 percent in cash for fine dining or great service. Taxis: round up. Hotels: 1 to 2 euros per bag for porters, 1 to 2 euros per night for housekeeping. Guides: 2 to 5 euros per person for a standard city tour; for a private tour 10 to 20 euros (or 5 to 10 percent) is customary.", "entry": "US passport valid at least 3 months past the day you leave Europe and issued within the last 10 years (6 months of validity is the safe rule). Europe's Entry/Exit System (EES) has been fully running since April 10, 2026: the first time you enter, expect a face photo and fingerprints at passport control (children under 12 skip fingerprints). Lavines do this in Amsterdam, the Minneapolis group in Paris. ETIAS, the future online travel authorization, is NOT operating yet and no application is needed for this trip. Ignore any website selling one; the only official site is europa.eu/etias.", "weather": "Typical late-December weather (not a forecast): Nice highs in the mid 50s °F, lows in the low 40s, mostly dry and sunny. Aix-en-Provence is colder, highs around 50 °F and nights in the 30s, and the mistral wind can make it feel much colder. Èze and Saint-Paul-de-Vence are hilltop villages and feel cooler and windier. Very early morning on Dec 31 will be near freezing.", "packing": "Layers, not a heavy coat: a medium-weight, wind-resistant jacket, sweaters or fleece, long pants, a scarf, a compact umbrella. Broken-in walking shoes with good grip for steep cobblestones (Èze, Saint-Paul, Menton, Old Nice). One slightly dressier outfit for SEEN; nice jeans or chinos are fine elsewhere. A swimsuit for the sauna and hammam at both hotels. Type C/E plug adapters (France is 230V; most phone and laptop chargers are fine, check hair tools). Medications in your carry-on. Some euros in small bills, plus a card with no foreign transaction fees (always pay in euros, not dollars, at the card terminal).", "laundry": "Anantara offers laundry and dry cleaning, and the room descriptions list laundry facilities. Holiday turnaround may be slower, so ask early (for example drop off Dec 26 for Dec 27 return). Le Pigonnet laundry is not confirmed."}
+</script>
+
+<script type="application/json" id="fcseed">
+{"updated": "2026-12-19T11:30:00Z", "source": "Weather service forecast", "sources": [{"title": "AccuWeather Aix-en-Provence", "url": "https://www.accuweather.com/en/fr/aix-en-provence/136417/10-day-weather-forecast/136417"}, {"title": "AccuWeather Nice airport", "url": "https://www.accuweather.com/en/fr/nice-cote-dazur-airport/2385_poi/december-weather/2385_poi?year=2026"}, {"title": "The Weather Network Aix", "url": "https://www.theweathernetwork.com/en/city/fr/provence-alpes-cote-dazur/aix-en-provence/14-days"}, {"title": "WeatherBug Aix", "url": "https://www.weatherbug.com/weather-forecast/10-day-weather/aix-en-provence-provence-alpes-cote-dazur-fr"}], "nice": [{"date": "2026-12-19", "hi": 53, "lo": 45, "rain": 45, "cond": "Rain", "gust": 12}, {"date": "2026-12-20", "hi": 56, "lo": 45, "rain": 15, "cond": "Partly cloudy", "gust": 12}, {"date": "2026-12-21", "hi": 56, "lo": 44, "rain": 0, "cond": "Clear", "gust": 9}, {"date": "2026-12-22", "hi": 52, "lo": 44, "rain": 20, "cond": "Cloudy", "gust": 13}, {"date": "2026-12-23", "hi": 57, "lo": 45, "rain": 5, "cond": "Partly cloudy", "gust": 11}, {"date": "2026-12-24", "hi": 58, "lo": 45, "rain": 0, "cond": "Clear", "gust": 8}, {"date": "2026-12-25", "hi": 57, "lo": 45, "rain": 10, "cond": "Cloudy", "gust": 12}, {"date": "2026-12-26", "hi": 58, "lo": 45, "rain": 5, "cond": "Partly cloudy", "gust": 13}, {"date": "2026-12-27", "hi": 56, "lo": 38, "rain": null, "cond": "Mostly sunny", "gust": null, "lr": true}, {"date": "2026-12-28", "hi": 57, "lo": 40, "rain": null, "cond": "Mostly sunny", "gust": null, "lr": true}, {"date": "2026-12-29", "hi": 57, "lo": 41, "rain": null, "cond": "Mostly sunny", "gust": null, "lr": true}, {"date": "2026-12-30", "hi": 59, "lo": 40, "rain": null, "cond": "Partly sunny", "gust": null, "lr": true}, {"date": "2026-12-31", "hi": 57, "lo": 40, "rain": null, "cond": "Mostly sunny", "gust": null, "lr": true}], "aix": [{"date": "2026-12-19", "hi": 54, "lo": 45, "rain": 16, "cond": "Drizzle", "gust": 22}, {"date": "2026-12-20", "hi": 52, "lo": 42, "rain": 40, "cond": "Drizzle", "gust": 13}, {"date": "2026-12-21", "hi": 51, "lo": 38, "rain": 5, "cond": "Partly cloudy", "gust": 33}, {"date": "2026-12-22", "hi": 45, "lo": 38, "rain": 70, "cond": "Rain", "gust": 14}, {"date": "2026-12-23", "hi": 50, "lo": 36, "rain": 10, "cond": "Clear", "gust": 19}, {"date": "2026-12-24", "hi": 53, "lo": 36, "rain": 5, "cond": "Clear", "gust": 10}, {"date": "2026-12-25", "hi": 53, "lo": 34, "rain": 10, "cond": "Partly cloudy", "gust": 9}, {"date": "2026-12-26", "hi": 55, "lo": 35, "rain": 10, "cond": "Partly cloudy", "gust": 8}, {"date": "2026-12-27", "hi": 55, "lo": 29, "rain": null, "cond": "Sunny", "gust": null, "lr": true}, {"date": "2026-12-28", "hi": 58, "lo": 41, "rain": 25, "cond": "Cloudy", "gust": null, "lr": true}, {"date": "2026-12-29", "hi": 57, "lo": 41, "rain": 25, "cond": "Cloudy", "gust": null, "lr": true}, {"date": "2026-12-30", "hi": 57, "lo": 40, "rain": 40, "cond": "Cloudy", "gust": null, "lr": true}, {"date": "2026-12-31", "hi": 58, "lo": 41, "rain": 30, "cond": "Mostly cloudy", "gust": null, "lr": true}], "lockAt": 0}
+</script>
+
+<script type="application/json" id="confirm">
+[
+{"hi":1,"t":"Dec 31 transfer lists the wrong airport.","d":"The J and J transfer says arrival at Nice Airport, but both families fly out of Marseille (MRS), and the notes say Marseille. It looks left over from an earlier draft of the trip. Have Erin confirm with J and J.","who":"Erin / Judy"},
+{"hi":1,"t":"Dec 24 pickup lists the wrong flight number.","d":"The transfer note says Air France 7320; the flight is AF7302. Make sure the driver is tracking the right one.","who":"Erin / Judy"},
+{"hi":1,"t":"Minneapolis group: tight Paris connection on Dec 24.","d":"DL152 lands at CDG 7:10 AM and AF7302 leaves 8:35 AM. That 1 hour 25 minutes includes your first passport control into Europe with the new fingerprint and photo registration, and Christmas Eve crowds. Move fast, and if you miss it, Air France rebooks you (same ticket) and you text the driver at +33 6 09 08 12 42.","who":"Kessels and Zosses"},
+{"hi":1,"t":"Zoss flights are not in Erin's itinerary.","d":"The Zosses booked their flights separately, so their confirmation number and seats are not listed here. Double-check they are on AF7302 to Nice and AF7347 home, and that bags are checked all the way through.","who":"Stefanie / Jeff"},
+{"hi":1,"t":"Christmas Day meals are not booked.","d":"Dec 25 is open and many places close. Book lunch or dinner now; the hotel (SEEN) is the easiest option.","who":"Judy / Marisa"},
+{"hi":0,"t":"Early check-in in Nice.","d":"Everyone lands between 10 AM and noon after an overnight flight; check-in is 3 PM. Ask Anantara to have as many rooms as possible ready early.","who":"Judy / Erin"},
+{"hi":0,"t":"Le Pigonnet payment link and city tax.","d":"The hotel will send a payment link closer to travel, plus 4.32 euros per adult per night city tax. Has it arrived, and who is paying?","who":"Judy"},
+{"hi":0,"t":"Dec 28 travel time.","d":"The transfer says 4 hours and also a 4-hour stop in Marseille. Realistically it is about 2 hours to Marseille, 4 hours there, and 40 minutes to Aix, so most of the day.","who":"Erin"},
+{"hi":0,"t":"Dec 29 means a lot of driving.","d":"Grasse and Saint-Paul-de-Vence are back toward Nice, about 1.5 to 2 hours each way from Aix, on a 9-hour day. It is late to change, but worth asking Erin whether that is still the best use of the day.","who":"Group decision"},
+{"hi":0,"t":"Cash for fondue night.","d":"Maison des Fondues takes euros only. Our rough estimate is 400 to 600 euros for ten with drinks; calling ahead for a ballpark is smart.","who":"Everyone"},
+{"hi":0,"t":"Dec 31 early breakfast.","d":"Breakfast starts at 7:00 AM, after both vans leave. Ask Le Pigonnet for breakfast boxes, and settle bills the night before.","who":"Everyone"},
+{"hi":0,"t":"Laundry over Christmas.","d":"Ask Anantara about holiday turnaround before you need it, and what the in-room laundry facilities are.","who":"Everyone"}
+]
+</script>
+
+<script>
+{
+const T=JSON.parse(document.getElementById('trip').textContent);
+const C=JSON.parse(document.getElementById('confirm').textContent);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const I={plane:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>',
+tree:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l4 6h-2.5l4 5H15l4 6H5l4-6H6.5l4-5H8z"/><rect x="11" y="19" width="2" height="3"/></svg>',
+van:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 7h12l4 4h3v6h-2a2.5 2.5 0 0 1-5 0H9a2.5 2.5 0 0 1-5 0H2zm2 2v3h4V9zm6 0v3h5l-3-3z"/></svg>',
+whisk:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 18c4 0 7-2 9-5a5 5 0 1 0-7-7c-3 2-5 5-5 9zm0 0l-2 4 4-2z"/></svg>',
+fork:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v8a2 2 0 0 0 1.5 2V22h2V12A2 2 0 0 0 12 10V2h-1.5v6h-1V2h-1v6h-1V2zm9 0c-1.5 0-2.5 2-2.5 5v6H16v9h2V2z"/></svg>',
+hill:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20l6-9 4 5 3-4 7 8z"/><circle cx="17" cy="6" r="2"/></svg>'};
+const STRIP=[['plane','Wed 23','Fly out','2026-12-23'],['plane','Thu 24','Arrive Nice','2026-12-24'],['tree','Fri 25','Christmas, free','2026-12-25'],['hill','Sat 26','Monaco, Èze, Menton','2026-12-26'],['whisk','Sun 27','Pastry class','2026-12-27'],['van','Mon 28','Marseille to Aix','2026-12-28'],['hill','Tue 29','Grasse, St-Paul','2026-12-29'],['fork','Wed 30','Food walk','2026-12-30'],['plane','Thu 31','Fly home','2026-12-31']];
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+let FC=JSON.parse(document.getElementById('fcseed').textContent);
+const locFor=d=>d<='2026-12-27'||d==='2026-12-29'?'nice':'aix';
+const PLACE={'2026-12-28':'Marseille and Aix','2026-12-29':'Grasse area','2026-12-31':'Aix, early start'};
+const LOCN={nice:'Nice',aix:'Aix'},TYP={nice:'42 to 56 °F',aix:'34 to 50 °F'};
+const fcGet=(l,d)=>(FC[l]||[]).find(x=>x.date===d);
+const wd=d=>pd(d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const fcWhen=()=>{try{return new Date(FC.updated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return ''}};
+function hero(){const t=ymd();document.getElementById('strip').innerHTML=STRIP.map(([i,d,w,k])=>{const f=k>='2026-12-24'?fcGet(locFor(k),k):null;return `<div class="day${k===t?' now':''}"><div class="dot">${I[i]}</div><div class="d">${d}</div><div class="w">${w}</div>${f?`<div class="tmp">${esc(f.hi)}° / ${esc(f.lo)}°</div>`:''}</div>`}).join('');
+ const n=Math.round((pd('2026-12-23')-today())/864e5),cd=document.getElementById('cd'),l=document.getElementById('cdl');
+ if(n>0){cd.textContent=n;l.textContent=n===1?'day to go':'days to go'}else if(n>-9){cd.textContent='Day '+(1-n);l.textContent='of 9'}else{cd.textContent='Merci!';l.textContent='Hope it was wonderful'}}
+
+const TABS=[['overview','Overview'],['days','Day by day'],['flights','Flights'],['hotels','Hotels'],['packing','Packing and weather'],['tips','Good to know'],['confirm','To confirm'],['ask','All questions']];
+const cur=()=>{const k=location.hash.slice(1);return TABS.some(t=>t[0]===k)&&(k!=='ask'||askOK)?k:'overview'};
+function tabs(){document.getElementById('tabs').innerHTML=TABS.filter(t=>t[0]!=='ask'||askOK).map(([k,l])=>`<a href="#${k}" ${cur()===k?'aria-current="page"':''}>${l}</a>`).join('')}
+
+const dayCard=d=>`<div class="dayc"><div><h3>${esc(d.date)}</h3><div class="dd">${esc(d.where)}</div></div><div><div style="font-weight:700;font-size:18px;margin-bottom:4px">${esc(d.title)}</div>${d.items.map(([t,w,n])=>`<div class="it"><div class="t">${esc(t)}</div><div>${esc(w)}${/CASH/.test(n)?'<span class="tag r">Cash only</span>':''}${n?`<div class="n">${esc(n)}</div>`:''}</div></div>`).join('')}</div></div>`;
+const flight=f=>`<div class="fl"><div><div class="sm">${esc(f.date)}</div><div class="big">${esc(f.no.split(' ')[0])}</div><div class="sm">${esc(f.no.includes('(')?f.no.slice(f.no.indexOf('(')):'')}</div></div><div><div class="sm">Departs ${esc(f.from)}</div><div class="big">${esc(f.dep)}</div></div><div><div class="sm">Arrives ${esc(f.to)}</div><div class="big">${esc(f.arr)}</div></div>${f.conf?`<div><div class="sm">Confirmation</div><div class="big">${esc(f.conf)}</div><div class="sm">${esc(f.dur)}</div></div>`:`<div><div class="sm">Flight time</div><div class="big">${esc(f.dur)}</div></div>`}<div style="grid-column:1/-1;font-size:14px">${esc(f.seats)}${f.note?` · <span style="color:var(--mut)">${esc(f.note)}</span>`:''}</div></div>`;
+
+function map(){const P=[['Marseille',106,253,112,282,'start'],['Aix-en-Provence',137,156,150,146,'start'],['Grasse',714,101,714,126,'middle'],['St-Paul-de-Vence',792,84,778,64,'end'],['Nice',847,88,850,116,'middle'],['Èze',886,72,880,48,'end'],['Monaco',908,72,918,98,'start'],['Menton',941,55,960,34,'end']];
+ const coast='0,241 106,253 176,291 325,338 404,346 510,317 604,266 643,203 749,148 792,135 847,89 910,72 941,55 1000,46';
+ return `<div class="card map scroll"><h3 style="margin-bottom:8px">Where we'll be</h3><svg viewBox="0 0 1000 380" role="img" aria-label="Map of the route from Nice along the Riviera to Monaco and Menton, then west to Marseille and Aix-en-Provence, with a day trip back to Grasse and Saint-Paul-de-Vence">
+ <polygon points="${coast} 1000,380 0,380" fill="#0b4a6f" opacity=".16"/><polyline points="${coast}" fill="none" stroke="#0b4a6f" stroke-width="2"/>
+ <text x="430" y="372" fill="currentColor" opacity=".5" font-size="18" font-style="italic">Mediterranean Sea</text>
+ <path d="M847 88 Q600 230 106 253" fill="none" stroke="#b4441f" stroke-width="3" stroke-dasharray="8 6"/><path d="M106 253 L137 156" fill="none" stroke="#b4441f" stroke-width="3" stroke-dasharray="8 6"/>
+ <path d="M137 156 Q430 70 714 101 L792 84" fill="none" stroke="#b9821c" stroke-width="3" stroke-dasharray="3 6"/>
+ <path d="M847 88 L886 72 L908 72 L941 55" fill="none" stroke="#b9821c" stroke-width="3" stroke-dasharray="3 6"/>
+ ${P.map(([n,x,y,lx,ly,a])=>`<circle cx="${x}" cy="${y}" r="${n==='Nice'||/Aix/.test(n)?8:5}" fill="${n==='Nice'||/Aix/.test(n)?'#b4441f':'#0b4a6f'}" stroke="#fff" stroke-width="2"/><text x="${lx}" y="${ly}" text-anchor="${a}" font-size="17" fill="currentColor" font-weight="${n==='Nice'||/Aix/.test(n)?700:400}">${n}</text>`).join('')}
+ <text x="400" y="210" fill="#b4441f" font-size="15">Dec 28 transfer</text><text x="380" y="80" fill="#b9821c" font-size="15">Dec 29 day trip</text>
+ </svg><p class="foot" style="margin:4px 0 0">Red dots are where we sleep. Dashed lines are road days.</p></div>`}
+
+const TRIPD=STRIP.map(s=>s[3]).slice(1);
+function fcCard(){return `<div class="card" style="margin-bottom:16px"><div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:10px"><h3>Forecast for our days in France</h3><span class="foot" style="margin:0">Updated ${esc(fcWhen())} <button class="mini" type="button" id="fcRef" ${sample&&webOK?'':'hidden'}>Update now</button></span></div>
+<div class="fcg">${TRIPD.map(d=>{const l=locFor(d),f=fcGet(l,d);return f?`<div class="fcd"><div class="sm">${esc(wd(d))} · ${PLACE[d]||LOCN[l]}</div><div class="big">${esc(f.hi)}°</div><div class="sm">low ${esc(f.lo)}°</div><div class="c">${esc(f.cond)}</div><div class="sm">${f.rain!=null?esc(f.rain)+'% chance of rain':''}${f.gust?`, gusts ${esc(f.gust)} mph`:''}</div>${f.rain!=null?`<div class="rain"><i style="width:${Math.max(0,Math.min(100,+f.rain||0))}%"></i></div>`:''}${f.lr?'<div class="sm" style="margin-top:6px;color:var(--ochre);font-weight:700">Long-range outlook</div>':''}</div>`:`<div class="fcd no"><div class="sm">${esc(wd(d))} · ${PLACE[d]||LOCN[l]}</div><div class="c" style="margin-top:8px">Forecast not out yet</div><div class="sm">Typical: ${TYP[l]}</div></div>`}).join('')}</div>
+<p class="foot" id="fcMsg" style="margin:8px 0 0">${esc(fcNote)}Each day shows only where we'll be: Nice through Dec 27, Aix from Dec 28, and the Nice forecast for the Grasse and Saint-Paul day trip on Dec 29. Days marked long-range are 8 or more days out: forecasts that far ahead often change by several degrees, and some models show Aix colder than this, so pack layers either way. ${FC.live?'Live forecast from Open-Meteo, refreshed every time this page opens.':'Updated daily through Dec 31.'}${(FC.sources||[]).length?' Sources: '+FC.sources.map(s=>`<a href="${esc(s.url)}">${esc(s.title||'link')}</a>`).join(', ')+'.':''}</p></div>`}
+const V={
+overview(){const hi=C.filter(c=>c.hi);return `<div class="stats"><div class="card stat"><b>10</b><span>travelers, 6 from Minneapolis and 4 from Dulles</span></div><div class="card stat"><b>2 hotels</b><span>4 nights in Nice, 3 in Aix-en-Provence</span></div><div class="card stat"><b>6 dinners</b><span>booked for all ten of us</span></div><div class="card stat"><b>${hi.length}</b><span>important items to confirm before we go</span></div></div>
+${fcCard()}<div class="grid2"><div><h3 style="margin-bottom:10px">Before we leave</h3>${hi.map(c=>`<div class="alert"><b>${esc(c.t)}</b> ${esc(c.d)}</div>`).join('')}<p><a href="#confirm">Everything still to confirm</a></p></div><div>${map()}</div></div>`},
+days(){return `<h2>Day by day</h2><p class="lede">Every time, place and booking from Erin's itinerary, with our notes in grey. All vans and tours are under the name KESSEL.</p>${T.days.map(dayCard).join('')}`},
+flights(){const g=k=>T.flights.filter(f=>f.grp===k);return `<h2>Flights</h2><p class="lede">Check in on the Delta or Air France app 24 hours ahead with the confirmation number from Erin's itinerary and your passport name. Arrive 3 hours early for international flights.</p>
+<div class="grid2"><div class="card"><h3>From Minneapolis</h3><p class="foot" style="margin:4px 0 0">${esc(T.travelers.MSP.join(', '))}</p>${g('MSP').map(flight).join('')}</div>
+<div class="card"><h3>From Washington Dulles</h3><p class="foot" style="margin:4px 0 0">${esc(T.travelers.IAD.join(', '))}</p>${g('IAD').map(flight).join('')}</div></div>
+<div class="card" style="margin-top:16px"><h3 style="margin-bottom:8px">Airport vans (J and J Services, ${esc(T.driver.phone)})</h3><ul class="tight"><li>Dec 24: van 1 at 10:10 AM for AF7302, van 2 at 11:35 AM for DL9245. The driver waits outside baggage claim and customs with a KESSEL sign.</li><li>Dec 31: van at 4:00 AM for the Minneapolis group (AF7347 at 7:30 AM), van at 6:15 AM for the Lavines (DL8504 at 9:40 AM). Both go to Marseille airport.</li></ul><p class="foot">Lavines: your Paris connection home is 2 hours 25 minutes in Terminal 2 on one ticket, so bags go straight through to Dulles.</p></div>`},
+hotels(){return `<h2>Hotels</h2><p class="lede">Room assignments, breakfast, and what each hotel has for working out and relaxing.</p>${T.hotels.map(h=>`<div class="card" style="margin-bottom:16px"><h3 style="font-size:26px">${esc(h.name)}</h3><p class="foot" style="margin:4px 0 12px">${esc(h.addr)} · ${esc(h.phone)}</p><div class="grid2"><dl class="kv"><dt>Stay</dt><dd>${esc(h.dates)}</dd><dt>Check-in</dt><dd>${esc(h.in)}</dd><dt>Check-out</dt><dd>${esc(h.out)}</dd><dt>Included</dt><dd>${esc(h.perks)}</dd>${h.tax?`<dt>Taxes</dt><dd>${esc(h.tax)}</dd>`:''}</dl><div><div style="font-weight:700;margin-bottom:4px">Gym, spa and pool</div><p style="margin:0">${esc(h.well)}</p></div></div>
+<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Guests</th><th>Room</th>${h.rooms.some(r=>r[2])?'<th>Confirmation</th>':''}</tr></thead><tbody>${h.rooms.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td>${h.rooms.some(x=>x[2])?`<td>${esc(r[2]||'')}</td>`:''}</tr>`).join('')}</tbody></table></div></div>`).join('')}
+<div class="alert w"><b>Do we need a swimsuit?</b> Yes, pack one. There's no pool we'll be able to use, but both hotels have a sauna and hammam (steam room), and French spas usually require swimwear in them.</div>`},
+packing(){return `<h2>Packing and weather</h2><p class="lede">A mild winter city trip, not a cold-weather adventure. Pack for about five days of outfits; both hotels can do laundry.</p>
+${fcCard()}
+<div class="grid2">
+<div class="card"><h3 style="margin-bottom:8px">Bring</h3><ul class="tight"><li>Medium-weight jacket that blocks wind and light rain (no heavy parka)</li><li>Sweaters or fleece, long pants, a scarf</li><li>Compact umbrella</li><li>Broken-in walking shoes with grip, for steep cobblestones</li><li>One dressier outfit for SEEN on Christmas Eve</li><li>Swimsuit for the sauna and hammam</li><li>Type C/E plug adapters, power bank</li><li>Medications in your carry-on, plus a few extra days</li><li>Euros in small bills, plus a no-foreign-fee card</li><li>Small backpack for day trips, sunglasses, lip balm</li></ul></div>
+<div class="card"><h3 style="margin-bottom:8px">Skip</h3><ul class="tight"><li>Shorts and summer clothes</li><li>Brand-new shoes</li><li>A full eight days of outfits</li></ul><h3 style="margin:16px 0 8px">Laundry</h3><p style="margin:0">${esc(T.laundry)}</p></div></div>`},
+tips(){return `<h2>Good to know</h2><div class="grid2">
+<div class="card"><h3 style="margin-bottom:8px">Emergencies</h3><p style="margin:0">${esc(T.emergency)}</p></div>
+<div class="card"><h3 style="margin-bottom:8px">Passports and entry</h3><p style="margin:0">${esc(T.entry)}</p></div>
+<div class="card"><h3 style="margin-bottom:8px">Money and tipping</h3><p style="margin:0">${esc(T.tipping)}</p><p style="margin:8px 0 0">Maison des Fondues (Dec 29) takes cash only. When a card terminal offers dollars or euros, choose euros.</p></div>
+<div class="card"><h3 style="margin-bottom:8px">Phones and apps</h3><ul class="tight"><li>Turn on international roaming or a travel plan before you leave</li><li>Download offline Google Maps for Nice and Aix</li><li>Delta and Air France apps for boarding passes</li><li>Google Translate with the French pack downloaded</li><li>Optional: STEP enrollment at step.state.gov, and Mobile Passport Control for re-entry</li></ul></div>
+<div class="card"><h3 style="margin-bottom:8px">Who to call</h3><dl class="kv"><dt>Travel agent</dt><dd>${esc(T.agent.name)}, ${esc(T.agent.phone)}, ${esc(T.agent.email)}</dd><dt>Vans and tours</dt><dd>${esc(T.driver.phone)} (J and J Services)</dd><dt>Anantara Nice</dt><dd>+33 4 93 16 75 75</dd><dt>Le Pigonnet</dt><dd>+33 4 42 59 02 90</dd></dl></div>
+<div class="card"><h3 style="margin-bottom:8px">Staying healthy</h3><p style="margin:0">Set your watch to France time when you board, drink lots of water, and try to stay awake until a normal bedtime on Dec 24. Pack pain relievers, cold medicine and something for an upset stomach.</p></div></div>`},
+confirm(){return `<h2>Still to confirm</h2><p class="lede">Things that look off in the itinerary or aren't booked yet. Red dots matter most.</p><ul class="chk">${C.map(c=>`<li class="${c.hi?'hi':''}"><div><b>${esc(c.t)}</b> ${esc(c.d)}<div class="who">Who: ${esc(c.who)}</div></div></li>`).join('')}</ul>`},
+ask(){return ''}};
+
+const askSec=document.getElementById('askSec');
+function render(){tabs();hero();const c=cur();askSec.hidden=!(askOK&&(c==='overview'||c==='ask'));askSec.classList.toggle('compact',c==='overview');document.getElementById('view').innerHTML=`<section class="panel">${V[c]()}</section>`;drawQA()}
+window.addEventListener('hashchange',render);
+
+/* ---------- Questions ---------- */
+var askOK=false,justTs=0,QA=[],db=null,sample=null,busy=false,local=[],webOK=false,fcNote='',fcBusy=false,fcLoaded=false;
+const qaList=document.getElementById('qaList'),qaMore=document.getElementById('qaMore'),msg=document.getElementById('askmsg'),btn=document.getElementById('askBtn'),qEl=document.getElementById('askQ'),web=document.getElementById('askWeb');
+const SUG=['What time do we need to be in the lobby each day?','Which dinners need cash?','Does the hotel in Nice have a gym?','What should I wear to SEEN on Christmas Eve?','How do I get to the pastry class?'];
+document.getElementById('chips').innerHTML=SUG.map(s=>`<button type="button">${esc(s)}</button>`).join('');
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qEl.value=b.textContent;qEl.focus()}});
+const fmtT=ts=>{try{return new Date(ts).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return ''}};
+function qaHTML(x){return `<div class="qa"><div class="q">${esc(x.q)}</div><div class="meta">${x.who?esc(x.who)+' · ':''}${esc(fmtT(x.ts))}${x.web?' · searched the web':''}${x.id&&db?` · <button class="x" data-del="${esc(x.id)}">Remove</button>`:''}</div><div class="a">${esc(x.a)}</div>${(x.sources||[]).filter(s=>/^https:\/\//.test(s.url||'')).slice(0,4).map(s=>`<div class="src"><a href="${esc(s.url)}">${esc(s.title||s.url)}</a></div>`).join('')}</div>`}
+function drawQA(pending){const all=[...local,...QA].sort((a,b)=>(b.ts||0)-(a.ts||0));const full=cur()==='ask';const show=full?all:all.filter(x=>x.ts===justTs);
+ qaList.innerHTML=(pending?qaHTML(pending):'')+(show.length?show.map(qaHTML).join(''):(pending||!full?'':'<p class="foot">No questions yet. Be the first.</p>'));
+ qaMore.innerHTML=!full&&all.length?`<a href="#ask" style="font-size:14px">See all ${all.length} question${all.length>1?'s':''} the family has asked</a>`:''}
+qaList.addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b||!db)return;try{await db.doc('qa/'+b.dataset.del).delete()}catch(err){msg.textContent='Could not remove that one.'}});
+
+const strip=o=>JSON.parse(JSON.stringify(o,(k,v)=>k==='conf'?undefined:v));
+function prompt(q,useWeb){const data=useWeb?strip(T):T;
+ const recent=[...QA].sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,3).reverse().map(x=>`Q: ${x.q}\nA: ${x.a}`).join('\n\n');
+ return `You are the friendly trip helper for a family's France vacation, answering one family member's question. Today is ${new Date().toDateString()}.
+
+Rules:
+- Answer from the TRIP DATA and the TO CONFIRM list below first. Quote exact times, places, phone numbers and confirmation numbers from it when relevant.
+- If the itinerary does not cover something, say so plainly, then give helpful general knowledge and label it as general advice, not part of the booking.
+- Be warm, brief and practical: usually 2 to 6 sentences, or a short list using "- " bullets. Plain text only: no markdown headings, bold, tables or links in the text.
+- Never use em dashes. Use commas, periods or the word "to".
+- Times are local France time unless it is a US departure or arrival.
+- Do not invent reservations, prices or facts. For anything that changes (weather, opening hours) say it should be checked closer to the day${useWeb?', and use web search to find current information':''}.
+
+TRIP DATA:
+${JSON.stringify(data)}
+
+TO CONFIRM (open issues the family is aware of):
+${JSON.stringify(C)}
+
+LATEST WEATHER FORECAST (Fahrenheit, updated ${FC.updated}; we are in Nice through Dec 27, in Marseille and Aix on Dec 28, near Nice (Grasse, Saint-Paul) by day on Dec 29, and Aix on Dec 30 to 31; days not listed are not forecast yet, so use the typical ranges):
+${JSON.stringify({nice:FC.nice,aix:FC.aix})}
+${recent?`\nRECENT QUESTIONS (for context only):\n${recent}\n`:''}
+QUESTION from a family member:
+${q}`}
+
+document.getElementById('askForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const q=qEl.value.trim();if(!q){msg.textContent='Type a question first.';return}
+ if(!sample){msg.textContent='Questions are not available in this view. Open the page on claude.ai while signed in.';return}
+ busy=true;btn.disabled=true;msg.textContent='';const useWeb=!!(web.checked&&!document.getElementById('webWrap').hidden);
+ justTs=Date.now();const p={q,who:'',ts:justTs,a:'Thinking...',web:useWeb};drawQA(p);
+ try{const r=await sample(prompt(q,useWeb),{modelTier:'default',cache:false,...(useWeb?{webSearch:true}:{}),onText:({text})=>{p.a=text;const a=qaList.querySelector('.qa .a');if(a)a.textContent=text}});
+  const rec={q,who:p.who,ts:p.ts,a:r.text||p.a,web:useWeb,sources:(r.sources||[]).filter(s=>/^https:\/\//.test(s.url||'')).slice(0,4).map(s=>({url:s.url,title:String(s.title||'').slice(0,140)}))};
+  qEl.value='';
+  if(db){const id='q'+rec.ts.toString(36)+Math.random().toString(36).slice(2,6);try{await db.doc('qa/'+id).set(rec);if(!QA.some(x=>x.id===id))QA.push({...rec,id});msg.textContent='Saved for everyone.'}catch(err){local.push(rec);msg.textContent='Answered, but not saved for others. Ask Josh for Contributor access.'}}
+  else{local.push(rec);msg.textContent='Answered. (Saving for others is unavailable right now.)'}
+ }catch(err){const c=err&&err.code;msg.textContent=c==='not_granted'?'Asking needs your permission. Try again and allow it.':c==='rate_limited'?'Too many questions at once. Wait a minute and try again.':'Something went wrong getting an answer. Try again.'}
+ busy=false;btn.disabled=false;drawQA()});
+
+/* ---------- Daily forecast refresh ---------- */
+const okDay=x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&isFinite(x.hi)&&isFinite(x.lo)&&+x.hi>10&&+x.hi<95&&+x.lo>-10&&+x.lo<85;
+function useFC(v){if(!v||!Array.isArray(v.nice)||!Array.isArray(v.aix))return;FC={updated:v.updated,source:v.source||'',sources:Array.isArray(v.sources)?v.sources.filter(s=>/^https:\/\//.test(s&&s.url||'')):[],nice:v.nice.filter(okDay),aix:v.aix.filter(okDay),lockAt:v.lockAt||0}}
+function setFcMsg(t){fcNote=t?t+' ':'';const m=document.getElementById('fcMsg');if(m)render()}
+async function refreshFC(manual){const today=ymd();if(fcBusy||!sample||!webOK||today>'2026-12-31')return;
+ if(!manual){if(Date.now()-Date.parse(FC.updated||0)<12*3600e3)return;if(FC.lockAt&&Date.now()-FC.lockAt<5*60e3)return}
+ fcBusy=true;setFcMsg('Getting the latest forecast...');
+ if(db)db.doc('weather/current').update({lockAt:Date.now()}).catch(()=>{});
+ try{const v=await sample.json(`Today is ${today}. Find the current published daily weather forecast for Nice, France and for Aix-en-Provence, France, for each date from ${today} through 2026-12-31 that published forecasts cover (usually 7 to 14 days ahead). Use real forecast sources such as Meteo-France, AccuWeather or weather.com. Temperatures in Fahrenheit. Return only JSON in this shape: {"nice":[{"date":"YYYY-MM-DD","hi":number,"lo":number,"rain":number (percent chance, 0 to 100),"cond":"a few words such as Sunny, Partly cloudy, Rain","gust":number (max wind gust in mph) or null}],"aix":[same shape],"sources":[{"title":"...","url":"https://..."}]}. Leave out any date the sources do not cover. Never guess.`,{webSearch:true,modelTier:'default',cache:false});
+  const clean=a=>(Array.isArray(a)?a:[]).filter(x=>okDay(x)&&x.date>=today&&x.date<='2026-12-31').map(x=>({date:x.date,hi:Math.round(+x.hi),lo:Math.round(+x.lo),rain:Math.max(0,Math.min(100,Math.round(+x.rain||0))),cond:String(x.cond||'').slice(0,30),gust:isFinite(x.gust)&&x.gust!==null?Math.round(+x.gust):null}));
+  const n=clean(v&&v.nice),a=clean(v&&v.aix);if(n.length<2||a.length<2)throw new Error('thin');
+  const merge=(old,nw)=>{const m=new Map((old||[]).filter(x=>x.date>=today).map(x=>[x.date,x]));nw.forEach(x=>m.set(x.date,x));return[...m.values()].sort((p,q)=>p.date.localeCompare(q.date))};
+  const rec={updated:new Date().toISOString(),source:'Web forecast',sources:(v.sources||[]).filter(s=>/^https:\/\//.test(s&&s.url||'')).slice(0,4).map(s=>({url:s.url,title:String(s.title||'').slice(0,80)})),nice:merge(FC.nice,n),aix:merge(FC.aix,a),lockAt:0};
+  useFC(rec);if(db){try{await db.doc('weather/current').set(rec)}catch(e){}}fcBusy=false;setFcMsg('')}
+ catch(e){fcBusy=false;if(db)db.doc('weather/current').update({lockAt:0}).catch(()=>{});setFcMsg(manual?'Could not update the forecast right now, try again later.':'')}}
+const WMO=c=>c===0?'Clear':c===1?'Mostly clear':c===2?'Partly cloudy':c===3?'Cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow showers':'Thunderstorms';
+async function openMeteo(){if(window.claude)return;
+ try{const get=async(lat,lon)=>{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=Europe%2FParis&forecast_days=16');if(!r.ok)throw new Error('http');const d=(await r.json()).daily;
+   return d.time.map((t,i)=>({date:t,hi:Math.round(d.temperature_2m_max[i]),lo:Math.round(d.temperature_2m_min[i]),rain:d.precipitation_probability_max&&d.precipitation_probability_max[i]!=null?Math.round(d.precipitation_probability_max[i]):null,cond:WMO(d.weather_code[i]),gust:d.wind_gusts_10m_max&&d.wind_gusts_10m_max[i]!=null?Math.round(d.wind_gusts_10m_max[i]):null})).filter(x=>okDay(x)&&x.date<='2026-12-31')};
+  const[n,a]=await Promise.all([get(43.6961,7.2713),get(43.5263,5.4454)]);if(!n.length||!a.length)return;
+  const lim=new Date();lim.setDate(lim.getDate()+8);const L=lim.getFullYear()+'-'+String(lim.getMonth()+1).padStart(2,'0')+'-'+String(lim.getDate()).padStart(2,'0');
+  const mark=arr=>arr.map(x=>x.date>L?Object.assign({},x,{lr:true}):x);
+  const merge=(old,nw)=>{const m=new Map((old||[]).map(x=>[x.date,x]));nw.forEach(x=>m.set(x.date,x));return[...m.values()].sort((p,q)=>p.date.localeCompare(q.date))};
+  FC=Object.assign({},FC,{live:true,updated:new Date().toISOString(),sources:[{title:'Open-Meteo',url:'https://open-meteo.com/'}],nice:merge(FC.nice,mark(n)),aix:merge(FC.aix,mark(a))});render()}catch(e){}}
+const tryAuto=()=>{if(fcLoaded&&sample&&webOK)refreshFC(false)};
+document.getElementById('view').addEventListener('click',e=>{if(e.target.closest('#fcRef'))refreshFC(true)});
+
+render();
+openMeteo();
+(async()=>{try{sample=await window.claude?.use?.('sample')||null}catch(e){sample=null}
+ if(!sample)return;
+ askOK=true;render();
+ try{const L=await sample.limits();if(L&&L.webSearch){webOK=true;document.getElementById('webWrap').hidden=false;render();tryAuto()}}catch(e){}})();
+(async()=>{try{db=await window.claude?.use?.('db')||null}catch(e){db=null}if(!db){fcLoaded=true;tryAuto();return}
+ const t=setTimeout(()=>{fcLoaded=true;tryAuto()},10000);
+ db.collection('weather').onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;clearTimeout(t);const d=s.docs.find(x=>x.id==='current');if(d)useFC(d.data());const first=!fcLoaded;fcLoaded=true;render();if(first)tryAuto()},()=>{clearTimeout(t);fcLoaded=true;tryAuto()});
+ db.collection('qa').onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&s.empty)return;QA=s.docs.map(d=>Object.assign({},d.data(),{id:d.id}));drawQA()},()=>{});})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#askQ').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
